@@ -14,19 +14,12 @@ class ProductListView(ListView):
     model = Product
 
     def category_products_view(request, category_id):
-        """
-        Упрощенное представление с использованием get_object_or_404
-        """
-        # Получаем категорию или 404
         category = get_object_or_404(Category, id=category_id)
-
-        # Получаем продукты через сервисную функцию
         products = get_products_by_category(category_id=category_id)
 
         context = {
             'products': products,
             'category': category,
-            # 'products_count': products.count(),
             'title': f'Товары в категории {category.name}',
             'template_name': 'catalog/category_products.html',
         }

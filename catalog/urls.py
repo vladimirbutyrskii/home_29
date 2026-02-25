@@ -8,11 +8,6 @@ from catalog.views import ProductListView, ProductDetailView, ProductCreateView,
 
 app_name = CatalogConfig.name
 
-# urlpatterns = [
-#     path("", products_list, name='products_list'),
-#     path("products/<int:pk>/", products_detail, name='products_detail')
-# ]
-
 
 urlpatterns = [
     path("", ProductListView.as_view(), name='products_list'),
@@ -20,6 +15,5 @@ urlpatterns = [
     path("products/create", ProductCreateView.as_view(), name="products_create"),
     path("products/<int:pk>/update", ProductUpdateView.as_view(), name="products_update"),
     path("products/<int:pk>/delete", ProductDeleteView.as_view(), name="products_delete"),
-    # path('category/<int:category_id>/products/', views.category_products_view, name='category_products'),
     path('category/<int:category_id>/', ProductListView.category_products_view, name='category_products'),
 ]

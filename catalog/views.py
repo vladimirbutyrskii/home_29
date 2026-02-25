@@ -1,16 +1,37 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied
+
 from django.shortcuts import render, get_object_or_404
 from django.urls import reverse_lazy, reverse
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 
 from catalog.forms import ProductForm, ProductModeratorForm
-from catalog.models import Product
+from catalog.models import Product, Category
+from catalog.services import get_products_by_category
 
 
 class ProductListView(ListView):
     model = Product
 
+    def category_products_view(request, category_id):
+        """
+        Упрощенное представление с использованием get_object_or_404
+        """
+        # Получаем категорию или 404
+        category = get_object_or_404(Category, id=category_id)
+
+        # Получаем продукты через сервисную функцию
+        products = get_products_by_category(category_id=category_id)
+
+        context = {
+            'products': products,
+            'category': category,
+            # 'products_count': products.count(),
+            'title': f'Товары в категории {category.name}',
+            'template_name': 'catalog/category_products.html',
+        }
+
+        return render(request, 'catalog/category_products.html', context)
     # app_name/<model_name>_<action>  -  правило формирования названия шаблона
     # catalog/product_list.html
 
@@ -73,4 +94,5 @@ class ProductUpdateView(LoginRequiredMixin, UpdateView):
 class ProductDeleteView(LoginRequiredMixin, DeleteView):
     model = Product
     success_url = reverse_lazy('catalog:products_list')
+
 

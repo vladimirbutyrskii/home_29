@@ -17,9 +17,7 @@ def get_products_from_cache():
 
 
 def get_products_by_category(category_id: int):    #-> List[Product]:
-    """
-    Упрощенная версия - возвращает список продуктов без QuerySet
-    """
+
     try:
         category = Category.objects.get(id=category_id)
         return list(Product.objects.filter(
